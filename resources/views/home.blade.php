@@ -365,8 +365,8 @@
 
 </div>
 <main class="mx-auto max-w-[1440px] px-4 py-4 pb-40 sm:px-6 sm:py-6 lg:px-8">
-<section class="hidden gap-6 lg:grid lg:grid-cols-[245px_minmax(0,1fr)]">
-<aside class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+<section class="grid gap-4 lg:grid-cols-[245px_minmax(0,1fr)]">
+<aside class="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:row-span-2 lg:block">
 
             <div class="flex items-center gap-3 bg-emerald-600 px-5 py-4 text-white">
 
@@ -442,7 +442,7 @@
         </aside>
 <div
             id="heroSliderDesktop"
-            class="relative h-[340px] overflow-hidden rounded-2xl border border-slate-200 shadow-sm"
+            class="relative hidden h-[340px] overflow-hidden rounded-2xl border border-slate-200 shadow-sm lg:block"
         >
 
             <div class="hero-slide-desktop absolute inset-0 opacity-100 transition-opacity duration-700">
@@ -562,7 +562,6 @@
 
         </div>
 
-    </section>
 <section class="lg:hidden">
 
         <div
@@ -673,6 +672,49 @@
         </div>
 
     </section>
+<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-start-2">
+
+        <div class="grid grid-cols-2 gap-px bg-slate-100 lg:grid-cols-4">
+
+            @foreach([
+                ['images/features/delivery.png', 'Fast Delivery', 'Delivered to your door'],
+                ['images/features/payment.png', 'Cash on Delivery', 'Safe and convenient'],
+                ['images/features/quality.png', 'Best Quality', '100% trusted'],
+                ['images/features/shop.png', 'Local Shops', 'Support local sellers'],
+            ] as $feature)
+
+                <div class="flex min-w-0 items-center gap-3 bg-white px-3 py-4 sm:px-4 lg:gap-4 lg:px-5 lg:py-5">
+
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 lg:h-12 lg:w-12">
+
+                        <img
+                            src="{{ asset($feature[0]) }}"
+                            alt=""
+                            class="h-7 w-7 object-contain lg:h-9 lg:w-9"
+                        >
+
+                    </div>
+
+                    <div class="min-w-0">
+
+                        <h3 class="text-xs font-bold leading-4 text-slate-900 sm:text-sm">
+                            {{ $feature[1] }}
+                        </h3>
+
+                        <p class="mt-0.5 text-[10px] leading-4 text-slate-500 sm:text-xs">
+                            {{ $feature[2] }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            @endforeach
+
+        </div>
+
+    </section>
+</section>
 <section
         id="mobileCategories"
         class="mt-6 lg:hidden"
@@ -891,48 +933,6 @@
                 </div>
 
             @endforelse
-
-        </div>
-
-    </section>
-<section class="mt-5 hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:block">
-
-        <div class="grid grid-cols-4">
-
-            @foreach([
-                ['images/features/delivery.png', 'Fast Delivery', 'Delivered to your door'],
-                ['images/features/payment.png', 'Cash on Delivery', 'Safe and convenient'],
-                ['images/features/quality.png', 'Best Quality', '100% trusted'],
-                ['images/features/shop.png', 'Local Shops', 'Support local sellers'],
-            ] as $feature)
-
-                <div class="flex items-center gap-4 border-r border-slate-100 px-5 py-5 last:border-r-0">
-
-                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-50">
-
-                        <img
-                            src="{{ asset($feature[0]) }}"
-                            alt=""
-                            class="h-9 w-9 object-contain"
-                        >
-
-                    </div>
-
-                    <div>
-
-                        <h3 class="text-sm font-bold text-slate-900">
-                            {{ $feature[1] }}
-                        </h3>
-
-                        <p class="mt-0.5 text-xs text-slate-500">
-                            {{ $feature[2] }}
-                        </p>
-
-                    </div>
-
-                </div>
-
-            @endforeach
 
         </div>
 
@@ -1349,48 +1349,6 @@
             @endforeach
         </div>
     </section>
-<section class="mt-8 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm lg:hidden">
-
-        <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-
-            @foreach([
-                ['images/features/delivery.png', 'Fast Delivery', 'At your doorstep'],
-                ['images/features/payment.png', 'Cash on Delivery', 'Safe payment'],
-                ['images/features/quality.png', 'Best Quality', '100% trusted'],
-                ['images/features/shop.png', 'Local Support', 'Always here for you'],
-            ] as $feature)
-
-                <div class="flex items-center gap-2">
-
-                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-50">
-
-                        <img
-                            src="{{ asset($feature[0]) }}"
-                            alt=""
-                            class="h-7 w-7 object-contain"
-                        >
-
-                    </div>
-
-                    <div class="min-w-0">
-
-                        <p class="truncate text-xs font-bold sm:text-sm">
-                            {{ $feature[1] }}
-                        </p>
-
-                        <p class="truncate text-[10px] text-slate-500 sm:text-xs">
-                            {{ $feature[2] }}
-                        </p>
-
-                    </div>
-
-                </div>
-
-            @endforeach
-
-        </div>
-
-    </section>
 <section class="mt-7 hidden grid-cols-3 items-center gap-4 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm lg:grid lg:px-8">
 
         <div class="flex items-center gap-3">
@@ -1443,54 +1401,6 @@
         </div>
 
     </section>
-<section class="mt-8 hidden lg:block">
-
-        <h2 class="text-2xl font-extrabold">
-            Why shop with us?
-        </h2>
-
-
-        <div class="mt-4 grid gap-4 lg:grid-cols-4">
-
-            @foreach([
-                ['images/features/delivery.png', 'Fast Delivery', 'Quick doorstep delivery'],
-                ['images/features/quality.png', 'Best Quality', 'Fresh and trusted products'],
-                ['images/features/shop.png', 'Local Support', 'Support local businesses'],
-                ['images/features/payment.png', 'Secure Payment', 'Simple and reliable checkout'],
-            ] as $item)
-
-                <div class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-
-                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-50">
-
-                        <img
-                            src="{{ asset($item[0]) }}"
-                            alt=""
-                            class="h-9 w-9 object-contain"
-                        >
-
-                    </div>
-
-                    <div>
-
-                        <p class="font-bold">
-                            {{ $item[1] }}
-                        </p>
-
-                        <p class="mt-1 text-xs text-slate-500">
-                            {{ $item[2] }}
-                        </p>
-
-                    </div>
-
-                </div>
-
-            @endforeach
-
-        </div>
-
-    </section>
-
 {{-- =========================================================
     HOME QUICK CART
 ========================================================= --}}

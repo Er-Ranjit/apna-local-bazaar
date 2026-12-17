@@ -3,6 +3,8 @@
 .env
 .env.backup
 .env.production
+.env.*
+!.env.example
 .phpactor.json
 .phpunit.result.cache
 /.codex
@@ -27,3 +29,14 @@ Homestead.yaml
 Thumbs.db
 
 *.sql
+*.sql.*
+*.dump
+*.dump.*
+*.backup
+*.backup.*
+*.bak
+*.bak.*
+*.sqlite
+*.sqlite3
+*.db
+*backup*.json
